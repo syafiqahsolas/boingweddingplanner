@@ -1,0 +1,3207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Boing Couple Wedding Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF7FF;
+    --bg-subtle: #F3EEFC;
+    --card: #FFFFFF;
+    --warm-card: #FFEEDD;
+    --peach: #FFD8BE;
+    --periwinkle: #B8B8FF;
+    --soft-periwinkle: #9381FF;
+    --ink: #1E1B2E;
+    --muted: #6C6588;
+    --line: #E6DFF5;
+    --primary: #6C5CE7;
+    --primary-dk: #5443D6;
+    --soft: #EFEBFD;
+    --blue: #2F7BE0;
+    --good: #25855A;
+    --good-bg: #DCF5E7;
+    --mid: #B7791F;
+    --mid-bg: #FEF3C7;
+    --low: #C53030;
+    --low-bg: #FEE2E2;
+    --shadow-sm: 0 2px 8px rgba(30, 27, 46, 0.04);
+    --shadow-md: 0 8px 24px rgba(30, 27, 46, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --nav-h: 64px;
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131024;
+      --bg-subtle: #1A1632;
+      --card: #1E1938;
+      --warm-card: #2A213D;
+      --peach: #3B2938;
+      --periwinkle: #544D8A;
+      --soft-periwinkle: #9381FF;
+      --ink: #F2EFFC;
+      --muted: #A49CC4;
+      --line: #322B54;
+      --primary: #9381FF;
+      --primary-dk: #B0A3FF;
+      --soft: #28224A;
+      --blue: #6FA8F0;
+      --good: #68D391;
+      --good-bg: rgba(104, 211, 145, 0.16);
+      --mid: #F6E05E;
+      --mid-bg: rgba(246, 224, 94, 0.16);
+      --low: #FEB2B2;
+      --low-bg: rgba(254, 178, 178, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #131024;
+    --bg-subtle: #1A1632;
+    --card: #1E1938;
+    --warm-card: #2A213D;
+    --peach: #3B2938;
+    --periwinkle: #544D8A;
+    --soft-periwinkle: #9381FF;
+    --ink: #F2EFFC;
+    --muted: #A49CC4;
+    --line: #322B54;
+    --primary: #9381FF;
+    --primary-dk: #B0A3FF;
+    --soft: #28224A;
+    --blue: #6FA8F0;
+    --good: #68D391;
+    --good-bg: rgba(104, 211, 145, 0.16);
+    --mid: #F6E05E;
+    --mid-bg: rgba(246, 224, 94, 0.16);
+    --low: #FEB2B2;
+    --low-bg: rgba(254, 178, 178, 0.16);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Top App Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(125deg, #5B4FE0 0%, #6C5CE7 55%, #2F7BE0 100%);
+    color: #FFFFFF;
+    padding-top: env(safe-area-inset-top, 0px);
+    box-shadow: 0 4px 18px rgba(45, 35, 110, 0.18);
+  }
+
+  .topbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(19px, 4vw, 25px);
+    margin: 0;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand .sub {
+    font-size: 12px;
+    opacity: 0.9;
+    margin: 2px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  .chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 36px;
+    transition: background 0.15s, transform 0.1s;
+    backdrop-filter: blur(6px);
+  }
+
+  .chip-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .chip-btn:active {
+    transform: scale(0.97);
+  }
+
+  .chip-btn.rush-on {
+    background: #FFD8BE;
+    color: #1E1B2E;
+    border-color: #FFD8BE;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  }
+
+  /* Mobile Horizontal Quick Pill Strip */
+  .mobile-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 16px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+  .mobile-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .strip-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .strip-pill.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+
+  .strip-pill .badge {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.15);
+  }
+
+  .strip-pill.active .badge {
+    background: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+  }
+
+  /* App Shell Layout */
+  .shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 16px 16px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  main {
+    min-width: 0;
+  }
+
+  @media (min-width: 960px) {
+    .mobile-strip {
+      display: none;
+    }
+    .bottom-nav {
+      display: none !important;
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 28px;
+      padding: 24px 24px 64px;
+      align-items: start;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 86px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-group {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 10px 10px 4px;
+    }
+    .sidebar-group:first-child {
+      padding-top: 2px;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover {
+      background: var(--soft);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .nav-btn .nav-pct {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary-dk);
+    }
+    .nav-btn.active .nav-pct {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+  }
+
+  /* Bottom Mobile Navigation Bar */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 16px rgba(30, 27, 46, 0.06);
+  }
+
+  .bnav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 2px;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 46px;
+  }
+
+  .bnav-btn.active {
+    color: var(--primary);
+  }
+
+  .bnav-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+  }
+
+  /* Modal / Bottom Sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(19, 16, 36, 0.52);
+    z-index: 60;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .sheet-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .sheet-backdrop {
+      align-items: center;
+    }
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    animation: popUp 0.18s ease-out;
+  }
+
+  @keyframes popUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sheet h3 {
+    font-family: 'Fraunces', serif;
+    margin: 0 0 6px;
+    font-size: 19px;
+  }
+
+  .sheet p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .sheet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sheet-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    min-height: 46px;
+  }
+
+  .sheet-item:hover {
+    border-color: var(--primary);
+    background: var(--soft);
+  }
+
+  /* Cards, Sections & Typography */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 0 12px;
+    flex-wrap: wrap;
+  }
+
+  .section-head:first-child {
+    margin-top: 0;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+  }
+
+  .card.warm {
+    background: var(--warm-card);
+    border-color: color-mix(in srgb, var(--peach) 70%, var(--line));
+  }
+
+  .card.pinned {
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(135deg, var(--warm-card) 0%, var(--card) 75%);
+  }
+
+  /* Hero Countdown & Quick Banner */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 760px) {
+    .hero-grid {
+      grid-template-columns: 1.25fr 1fr;
+    }
+  }
+
+  .hero-card {
+    background: linear-gradient(135deg, var(--warm-card) 0%, var(--peach) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--primary-dk);
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .hero-meta {
+    font-size: 13px;
+    color: var(--ink);
+    opacity: 0.85;
+  }
+
+  .banner-warn {
+    background: var(--low-bg);
+    border: 1px solid var(--low);
+    color: var(--low);
+    border-radius: var(--radius-md);
+    padding: 12px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .banner-rush {
+    background: var(--peach);
+    border: 1px solid var(--primary);
+    color: var(--ink);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  @media (min-width: 680px) {
+    .kpi-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .kpi .kpi-lbl {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi .kpi-val {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(19px, 3.2vw, 24px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .kpi .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* Progress Bars */
+  .pbar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--soft);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .pbar > i {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .pbar > i.good { background: var(--good); }
+  .pbar > i.mid { background: var(--mid); }
+  .pbar > i.low { background: var(--low); }
+
+  /* Two-column Desktop Split for Budget & Timeline */
+  .dash-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 820px) {
+    .dash-split {
+      grid-template-columns: 1fr 1.15fr;
+      align-items: start;
+    }
+  }
+
+  /* Module Timeline Cards */
+  .mcard {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mcard:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mcard .dotb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .mcard .dotb.done { background: var(--good); border-color: var(--good); }
+  .mcard .dotb.active { background: var(--primary); border-color: var(--primary); }
+
+  .mcard .body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mcard .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mcard .ttl {
+    font-weight: 700;
+    font-size: 14.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mcard .pct-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dk);
+    background: var(--soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex: none;
+  }
+
+  .mcard .pic {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .star-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    flex: none;
+    transition: transform 0.12s, background 0.15s, color 0.15s;
+  }
+
+  .star-btn:hover {
+    transform: scale(1.06);
+    border-color: var(--primary);
+  }
+
+  .star-btn.starred {
+    background: #FEF3C7;
+    border-color: #F6E05E;
+    color: #B7791F;
+  }
+
+  /* Budget Line Items */
+  .lineitem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding: 11px 4px;
+    font-size: 13.5px;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  .lineitem:hover {
+    background: var(--bg-subtle);
+  }
+
+  .lineitem:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Form Controls & Inputs */
+  .fields-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 520px) {
+    .fields-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 820px) {
+    .fields-grid.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .field input, .input-box, select.input-box {
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 11px;
+    min-height: 40px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .field input:focus, .input-box:focus, select.input-box:focus, .notesarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+
+  input.inline-edit {
+    border: 1px solid transparent;
+    background: transparent;
+    font: inherit;
+    color: var(--ink);
+    padding: 6px 8px;
+    border-radius: 8px;
+    min-height: 38px;
+  }
+
+  input.inline-edit:hover {
+    background: var(--bg-subtle);
+  }
+
+  input.inline-edit:focus {
+    outline: none;
+    background: var(--bg);
+    border-color: var(--primary);
+  }
+
+  .notesarea {
+    width: 100%;
+    min-height: 92px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  /* Buttons & Pills */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-dk);
+    background: var(--soft);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    min-height: 40px;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .btn:hover {
+    background: color-mix(in srgb, var(--primary) 18%, var(--soft));
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn.primary {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .btn.primary:hover {
+    background: var(--primary-dk);
+  }
+
+  .btn.danger {
+    background: var(--low-bg);
+    color: var(--low);
+  }
+
+  .btn.ghost {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .btn.voice-active {
+    background: var(--low);
+    color: #FFFFFF;
+    animation: pulseVoice 1.2s infinite;
+  }
+
+  @keyframes pulseVoice {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(197, 48, 48, 0.45); }
+    50% { box-shadow: 0 0 0 8px rgba(197, 48, 48, 0); }
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .del-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .del-btn:hover {
+    background: var(--low-bg);
+    color: var(--low);
+  }
+
+  .pill-select {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    min-height: 34px;
+    flex: none;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .status-badge.good { background: var(--good-bg); color: var(--good); }
+  .status-badge.mid { background: var(--mid-bg); color: var(--mid); }
+  .status-badge.low { background: var(--low-bg); color: var(--low); }
+
+  /* Module Header Navigation */
+  .mod-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .mod-pager {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mod-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 640px) {
+    .mod-summary-strip {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .ms-item span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .ms-item b {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* Category Groups & Task Cards */
+  .catgroup {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cathead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid var(--soft);
+  }
+
+  .cathead input {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 16px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cat-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg-subtle);
+    padding: 3px 9px;
+    border-radius: 999px;
+    flex: none;
+  }
+
+  .tcard {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+
+  .tcard:first-of-type {
+    border-top: none;
+  }
+
+  .tcard .r1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tcard .r1 input[type=text] {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+
+  .tcard .r2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  @media (min-width: 720px) {
+    .tcard .r2 {
+      grid-template-columns: 120px 140px 1fr;
+    }
+  }
+
+  .tcard .r2 .mf-notes {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 720px) {
+    .tcard .r2 .mf-notes {
+      grid-column: auto;
+    }
+  }
+
+  .tcard .mf label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .tcard .mf input {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 9px;
+    min-height: 36px;
+  }
+
+  .tcard .r3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .moneyf {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    min-height: 36px;
+  }
+
+  .moneyf span {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .moneyf input[type=number] {
+    width: 74px;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--ink);
+    padding: 0;
+  }
+
+  .moneyf input[type=number]:focus {
+    outline: none;
+  }
+
+  .duef {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    min-height: 36px;
+  }
+
+  .duef input[type=date] {
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  .duef.overdue {
+    background: var(--low-bg);
+    border-color: var(--low);
+    color: var(--low);
+    font-weight: 700;
+  }
+
+  .tcard .rem {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-left: auto;
+    font-weight: 700;
+  }
+
+  /* Entry Rows */
+  .entry-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  .entry-card:first-child {
+    border-top: none;
+  }
+
+  .check {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .filter-pill {
+    flex: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 34px;
+  }
+
+  .filter-pill.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+
+  .invoice-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+
+  @media (min-width: 720px) {
+    .invoice-meta {
+      grid-template-columns: repeat(6, 1fr);
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+      width: auto;
+      flex: 3 1 460px;
+    }
+  }
+
+  .inv-bal {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 36px;
+  }
+
+  .scope-text {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+
+  .derived {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Notes Studio & Beautified Cards */
+  .note-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    background: var(--bg);
+    margin-bottom: 12px;
+  }
+
+  .note-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .note-title-inp {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 16px;
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .beautified-box {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--warm-card);
+    border: 1px dashed color-mix(in srgb, var(--primary) 45%, var(--line));
+    font-size: 13.5px;
+  }
+
+  .beautified-box ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+
+  .beautified-box li {
+    margin-bottom: 4px;
+  }
+
+  /* Gallery Grid & Albums */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  @media (min-width: 680px) {
+    .gallery-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .photo-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo-thumb {
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: linear-gradient(135deg, var(--soft) 0%, var(--warm-card) 100%);
+    position: relative;
+  }
+
+  .photo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-body {
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .photo-meta {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .album-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--bg);
+    margin-bottom: 10px;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 80;
+    box-shadow: var(--shadow-md);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (min-width: 960px) {
+    .toast {
+      bottom: 24px;
+    }
+  }
+
+  @media print {
+    .topbar, .mobile-strip, .sidebar, .bottom-nav, .btn, .del-btn, .mod-pager {
+      display: none !important;
+    }
+    .shell {
+      display: block;
+      padding: 0;
+    }
+    .card, .catgroup {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hidden File Inputs -->
+<input type="file" id="json-file-input" accept="application/json,.json" style="display:none" onchange="handleJsonFile(event)">
+<input type="file" id="gallery-file-input" accept="image/*" multiple style="display:none" onchange="handleGalleryFiles(event)">
+
+<!-- Top Header -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>Boing Couple Wedding Planner</h1>
+      <p class="sub" id="hdr-sub">Loading…</p>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="rush-btn" onclick="toggleRush()" title="Show only unfinished tasks">
+        <span id="rush-dot">⚡</span>
+        <span id="rush-lbl">Rush Mode</span>
+      </button>
+      <button class="chip-btn" id="theme-btn" onclick="cycleTheme()" title="Switch Light / Dark Theme">
+        <span id="theme-icon">🌗</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Quick Pill Strip -->
+<div class="mobile-strip" id="mobile-strip"></div>
+
+<!-- Main App Container -->
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="main"></main>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav" id="bottom-nav" aria-label="Primary Navigation">
+  <button class="bnav-btn" data-bnav="overview" onclick="show('overview')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Dashboard</span>
+  </button>
+  <button class="bnav-btn" data-bnav="events" onclick="openEventsSheet()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Planners</span>
+  </button>
+  <button class="bnav-btn" data-bnav="notes" onclick="show('notes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    <span>Voice Notes</span>
+  </button>
+  <button class="bnav-btn" data-bnav="gallery" onclick="show('gallery')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    <span>Gallery</span>
+  </button>
+  <button class="bnav-btn" data-bnav="more" onclick="openMoreSheet()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+    <span>More</span>
+  </button>
+</nav>
+
+<!-- Reusable Modal / Bottom Sheet -->
+<div class="sheet-backdrop" id="sheet-backdrop" onclick="closeSheet(event)">
+  <div class="sheet" id="sheet-content" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'boing-wedding-planner-v8';
+const THEME_KEY = 'boing-wedding-theme';
+
+const ST = {
+  t: { l: 'Not Started', bg: '#E6E1F9', fg: '#453AC4' },
+  a: { l: 'In Progress', bg: '#D6E7FB', fg: '#1E64C8' },
+  d: { l: 'Done', bg: '#DCF5E7', fg: '#25855A' }
+};
+
+const VST = {
+  Researching: { bg: '#E6E1F9', fg: '#453AC4' },
+  Booked: { bg: '#D6E7FB', fg: '#1E64C8' },
+  Confirmed: { bg: '#FEF3C7', fg: '#B7791F' },
+  Paid: { bg: '#DCF5E7', fg: '#25855A' }
+};
+
+const AST = {
+  Ordered: { bg: '#E6E1F9', fg: '#453AC4' },
+  Fitting: { bg: '#D6E7FB', fg: '#1E64C8' },
+  Ready: { bg: '#FEF3C7', fg: '#B7791F' },
+  Returned: { bg: '#DCF5E7', fg: '#25855A' }
+};
+
+const IST = {
+  Unpaid: { bg: '#FEE2E2', fg: '#C53030' },
+  'Deposit Paid': { bg: '#FEF3C7', fg: '#B7791F' },
+  'Paid in Full': { bg: '#DCF5E7', fg: '#25855A' },
+  Overdue: { bg: '#E6E1F9', fg: '#453AC4' }
+};
+
+function tk(cat, n, owner, pic, notes, s, planned, actual, due) {
+  return { cat, n, owner, pic, notes, s, planned: planned || 0, actual: actual || 0, due: due || '' };
+}
+function mkSimple(cat, d, a, t) {
+  const r = [];
+  let i = 0;
+  for (let k = 0; k < d; k++) r.push(tk(cat, 'Task ' + (++i), '', '', '', 'd', 0, 0));
+  for (let k = 0; k < a; k++) r.push(tk(cat, 'Task ' + (++i), '', '', '', 'a', 0, 0));
+  for (let k = 0; k < t; k++) r.push(tk(cat, 'Task ' + (++i), '', '', '', 't', 0, 0));
+  return r;
+}
+function pe(name, role) { return { name, role }; }
+function ph(pax) { return { n: 'Add your guest names — edit or remove this placeholder', pax: pax, c: true, table: '' }; }
+
+const DEFAULT = {
+  wedding: {
+    date: '2026-10-18',
+    theme: 'Deep Rose, Peony Blush & Songket Gold',
+    venues: 'Masjid Sultan & Grand Pavilion',
+    halal: '100% Halal Banquet',
+    energySaver: false
+  },
+  modules: [
+    {
+      id: 'prep',
+      name: 'Preparation, Medical & Documents',
+      starred: true,
+      scope: 'HIV & blood tests, PAID/JPN registrations, setup',
+      venue: 'Clinics, govt offices & PAID counters',
+      date: '',
+      time: '',
+      planned: 1750,
+      items: [],
+      notes: '',
+      picList: [pe('Couple', ''), pe('Best Man', '')],
+      tasks: [
+        tk('Medical Screening', 'Pre-Marital HIV Screening Test (Bride & Groom)', 'Both', '', 'Klinik Kesihatan / Govt Hospital (Valid 6 months)', 't', 100, 100),
+        tk('Medical Screening', 'Thalassemia & Blood Grouping Panel', 'Both', '', 'Approved Pathology Lab / Clinic', 't', 300, 300),
+        tk('Medical Screening', 'General Pre-Marital Physical Health Screening', 'Both', '', 'Registered Panel Clinic / GP', 't', 400, 400),
+        tk('Pre-Marriage Course', 'Kursus Pra-Perkahwinan (MBKP 2-Day Islamic Course)', 'Both', '', 'JAWI / JAIS Approved Center Certificate', 't', 240, 240),
+        tk('Legal & Religious', 'Online SPPIM / State Marriage Application', 'Groom', '', 'Pejabat Agama Islam Daerah (PAID) Online Submission', 't', 50, 50),
+        tk('Legal & Religious', 'Permission to Marry Outside District (Kebenaran)', 'Groom', '', 'PAID Official Consent Endorsement', 't', 50, 50),
+        tk('Legal & Religious', "Bride's District PAID Application & Wali Consent", 'Bride', '', "Pejabat Agama Islam Daerah (Bride's District)", 't', 50, 50),
+        tk('Legal & Civil', 'JPN Identity & Single Status Verification (NRIC Check)', 'Both', '', 'Jabatan Pendaftaran Negara (JPN) Civil Status', 't', 40, 40),
+        tk('Legal & Religious', 'Wali Nasab Documentation & Verification Interview', 'Bride', '', "Bride's Father (Wali) & Pejabat Agama", 't', 50, 50),
+        tk('Legal & Religious', 'Appoint & Verify 2 Adult Muslim Male Witnesses', 'Both', '', 'Witness NRICs registered with Jurunikah', 't', 0, 0),
+        tk('Legal & Religious', 'Tok Kadi / Solemnizer Booking Confirmation', 'Both', '', 'Masjid Sultan / Official Registry clearance', 't', 150, 150),
+        tk('Legal Documentation', 'Certified True Copies (CTC) Dossier (3 Complete Sets)', 'Both', '', 'Commissioner for Oaths stamped folder', 't', 120, 120),
+        tk('Initial Planning Setup', 'Establish Master Wedding Budget & Halal Venue Capacity Check', 'Both', '', 'Halal banquet venue & 200 pax capacity check', 't', 0, 0),
+        tk('Initial Planning Setup', 'Additional preparation buffer item (edit details)', 'Both', '', 'Matched to RM1,750 prep allocation — adjust anytime', 't', 200, 200)
+      ],
+      guest: null
+    },
+    {
+      id: 'nikah',
+      name: 'Nikah Solemnization',
+      starred: false,
+      scope: 'Akad nikah, mas kahwin, 16 hantaran trays, halal jamuan',
+      venue: 'Masjid Sultan Solemnization Hall',
+      date: '2026-10-18',
+      time: '09:00 AM',
+      planned: 18350,
+      notes: '',
+      picList: [pe('Tok Kadi', ''), pe("Bride's Wali", '')],
+      items: [{ n: 'Mas kahwin, hantaran trays & halal jamuan', amt: 11750 }],
+      tasks: mkSimple('General', 2, 7, 1),
+      guest: { max: 200, list: [ph(80)] }
+    },
+    {
+      id: 'tea',
+      name: 'Chinese Tea Ceremony',
+      starred: false,
+      scope: 'Elder tea ceremony, Qun Gua, tea set, safe bag',
+      venue: 'Grand Pavilion Heritage Suite',
+      date: '2026-10-18',
+      time: '11:30 AM',
+      planned: 6838,
+      notes: '',
+      picList: [pe('Dai Kam Jie', ''), pe('Tea Master', '')],
+      items: [{ n: 'Qun gua, tea set & ceremony setup', amt: 3919 }],
+      tasks: mkSimple('General', 5, 5, 0),
+      guest: { max: 200, list: [ph(50)] }
+    },
+    {
+      id: 'reception',
+      name: 'Grand Reception Banquet',
+      starred: true,
+      scope: 'Ballroom, 100% Halal banquet (200 pax), pelamin, emcees',
+      venue: 'Grand Pavilion Grand Ballroom',
+      date: '2026-10-18',
+      time: '07:00 PM',
+      planned: 76000,
+      notes: '',
+      picList: [pe('Floor Manager', ''), pe('Catering PIC', '')],
+      items: [{ n: 'Ballroom, halal banquet & pelamin', amt: 37250 }],
+      tasks: mkSimple('General', 0, 19, 1),
+      guest: { max: 200, list: [ph(200)] }
+    },
+    {
+      id: 'post',
+      name: 'Post-Wedding & Handovers',
+      starred: false,
+      scope: 'Attire dry clean/returns, photo albums, elder hampers',
+      venue: '',
+      date: '',
+      time: '',
+      planned: 7950,
+      notes: '',
+      picList: [pe('Family Treasurers', ''), pe('Couple', '')],
+      items: [{ n: 'Dry cleaning, albums & hampers', amt: 1250 }],
+      tasks: mkSimple('General', 1, 1, 6),
+      guest: null
+    }
+  ],
+  vendors: [
+    { name: 'Grand Pavilion Catering', category: 'Catering', contact: '', status: 'Booked' },
+    { name: '', category: 'Photography & Videography', contact: '', status: 'Researching' }
+  ],
+  attire: [
+    { item: 'Bride baju pengantin & hantaran set', person: 'Bride', status: 'Ordered', due: '' },
+    { item: 'Groom baju Melayu / sampin', person: 'Groom', status: 'Ordered', due: '' },
+    { item: 'Qun Gua (tea ceremony outfit)', person: 'Bride', status: 'Ordered', due: '' }
+  ],
+  invoices: [
+    {
+      ref: 'INV-001',
+      vendor: 'Grand Pavilion Catering',
+      stage: 'Reception',
+      desc: '100% Halal Banquet (200 pax) — initial deposit',
+      total: 32000,
+      paid: 10000,
+      refundableDeposit: 2000,
+      due: '',
+      status: 'Deposit Paid',
+      linkNote: 'Drive: /Wedding/Invoices/grand-pavilion-dep.pdf'
+    }
+  ],
+  runOfShow: [
+    { time: '09:00 AM', segment: 'Nikah', title: 'Akad Nikah Solemnization & Hantaran Exchange', pic: 'Tok Kadi & Wali', notes: 'Confirm ring, mas kahwin & AV mic check' },
+    { time: '11:30 AM', segment: 'Tea Ceremony', title: 'Jing Cha Tea Ceremony with Elders & Lai See', pic: 'Dai Kam Jie', notes: 'Red dates/lotus tea, cushions & gift safe bag' },
+    { time: '07:00 PM', segment: 'Reception', title: 'Grand Banquet Doors Open (200 Pax Halal Menu)', pic: 'Floor Manager', notes: 'VIP seating, pelamin entrance & emcee cues' },
+    { time: '10:30 PM', segment: 'Post-Wedding', title: 'Vendor Wrap-Up, Berkat & Gift Handover', pic: 'Family Treasurers', notes: 'Account for security deposits & packed items' }
+  ],
+  notesList: [
+    {
+      id: 'n-1',
+      title: 'Venue & Catering Walkthrough Notes',
+      raw: 'confirm 200 pax halal menu tasting, ask about extra pelamin lighting, check elder seating near tea room, book fitting slot next week',
+      beautified: [
+        'Confirm 200-pax 100% Halal banquet menu tasting with Grand Pavilion',
+        'Request details on extra pelamin lighting & floral backdrop options',
+        'Reserve accessible elder seating close to the Tea Ceremony suite',
+        'Schedule bridal & Qun Gua fitting appointment next week'
+      ],
+      targetStage: 'Reception',
+      calendarSync: { title: 'Halal Banquet Menu Tasting', date: '2026-10-10', time: '14:00', synced: false }
+    }
+  ],
+  gallery: {
+    albums: [
+      { id: 'alb-1', name: 'Solemnization & Fitting Week', startDate: '2026-10-10', endDate: '2026-10-18', autoSync: true },
+      { id: 'alb-2', name: 'Venue & Decor Moodboard', startDate: '2026-01-01', endDate: '2026-12-31', autoSync: false }
+    ],
+    photos: [
+      { id: 'p-1', title: 'Pelamin Floral Reference.jpg', date: '2026-10-11', event: 'Venue Visit', kind: 'event', junkScore: 0, emoji: '🌸', src: '', albumIds: ['alb-2'], kept: true },
+      { id: 'p-2', title: 'Qun Gua Embroidery Detail.jpg', date: '2026-10-14', event: 'Bridal Fitting', kind: 'event', junkScore: 0, emoji: '✨', src: '', albumIds: ['alb-1'], kept: true },
+      { id: 'p-3', title: 'IMG_0942_blurry_pocket.jpg', date: '2026-10-12', event: 'Unclassified', kind: 'junk', junkScore: 92, emoji: '🗑️', src: '', albumIds: ['alb-1'], kept: false },
+      { id: 'p-4', title: 'Screenshot_20261015_dup.png', date: '2026-10-15', event: 'Screenshot / Dup', kind: 'junk', junkScore: 78, emoji: '📱', src: '', albumIds: ['alb-1'], kept: false }
+    ]
+  }
+};
+
+const NAVLABEL = {
+  overview: 'Dashboard',
+  planners: 'All Planners',
+  prep: 'Preparation & Docs',
+  nikah: 'Nikah',
+  tea: 'Tea Ceremony',
+  reception: 'Reception',
+  post: 'Post-Wedding',
+  notes: 'Voice Notes & Sync',
+  gallery: 'Gallery & Albums',
+  timeline: 'Run-of-Show',
+  team: 'Team & PICs',
+  vendors: 'Vendors',
+  attire: 'Attire',
+  invoices: 'Invoices & Receipts'
+};
+
+let state, canSave = true;
+try {
+  const r = localStorage.getItem(KEY);
+  state = r ? JSON.parse(r) : clone(DEFAULT);
+  if (!Array.isArray(state.invoices)) state.invoices = clone(DEFAULT.invoices);
+  if (!Array.isArray(state.runOfShow)) state.runOfShow = clone(DEFAULT.runOfShow);
+  if (!Array.isArray(state.notesList)) state.notesList = clone(DEFAULT.notesList);
+  if (!state.gallery || !Array.isArray(state.gallery.photos)) state.gallery = clone(DEFAULT.gallery);
+  if (!Array.isArray(state.gallery.albums)) state.gallery.albums = clone(DEFAULT.gallery.albums);
+  state.modules.forEach(m => { if (typeof m.starred !== 'boolean') m.starred = true; });
+} catch (e) {
+  state = clone(DEFAULT);
+  canSave = false;
+}
+
+let currentTab = 'overview';
+let rushMode = false;
+let vendorFilter = 'All';
+let attireFilter = 'All';
+let invoiceFilter = 'All';
+let galleryFilter = 'all';
+let selectedAlbumId = 'all';
+let themePref = 'auto';
+try { themePref = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) {}
+
+function applyTheme() {
+  const root = document.documentElement;
+  if (themePref === 'auto') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', themePref);
+  const icon = themePref === 'light' ? '☀️' : themePref === 'dark' ? '🌙' : '🌗';
+  document.getElementById('theme-icon').textContent = icon;
+}
+function cycleTheme() {
+  themePref = themePref === 'auto' ? 'light' : themePref === 'light' ? 'dark' : 'auto';
+  try { localStorage.setItem(THEME_KEY, themePref); } catch (e) {}
+  applyTheme();
+  toast('Theme: ' + themePref.charAt(0).toUpperCase() + themePref.slice(1));
+}
+applyTheme();
+
+function toggleRush() {
+  rushMode = !rushMode;
+  const btn = document.getElementById('rush-btn');
+  btn.classList.toggle('rush-on', rushMode);
+  document.getElementById('rush-lbl').textContent = rushMode ? 'Rush: ON' : 'Rush Mode';
+  show(currentTab);
+}
+
+function toggleEnergySaver() {
+  state.wedding.energySaver = !state.wedding.energySaver;
+  save();
+  show(currentTab);
+  toast(state.wedding.energySaver ? 'Energy Saver ON (gallery auto-scan paused)' : 'Energy Saver OFF');
+}
+
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function save() {
+  if (!canSave) return;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+function fmt(n) { return 'RM ' + Number(n || 0).toLocaleString(); }
+function mod(id) { return state.modules.find(m => m.id === id); }
+function itemsTotal(m) { return m.items.reduce((s, it) => s + (+it.amt || 0), 0); }
+function tasksActual(m) { return m.tasks.reduce((s, t) => s + (+t.actual || 0), 0); }
+function moduleActual(m) { return itemsTotal(m) + tasksActual(m); }
+function modPct(m) { return m.planned ? Math.round(moduleActual(m) / m.planned * 1000) / 10 : 0; }
+function taskProgress(m) {
+  const t = m.tasks.length;
+  const d = m.tasks.filter(x => x.s === 'd').length;
+  return t ? Math.round(d / t * 100) : 0;
+}
+function confirmedCount(g) { return g.list.reduce((s, e) => s + (e.c ? (+e.pax || 0) : 0), 0); }
+function picSummary(m) { return m.picList.map(p => p.name).filter(Boolean).join(' & '); }
+function esc(s) { return String(s == null ? '' : s).replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+function today() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function weddingDate() { return new Date(state.wedding.date + 'T00:00:00'); }
+function fmtDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function refreshHeader() {
+  const saverBadge = state.wedding.energySaver ? ' · ⚡ Saver ON' : '';
+  document.getElementById('hdr-sub').textContent = `${fmtDate(state.wedding.date)} · ${state.wedding.venues} · ${state.wedding.halal}${saverBadge}`;
+}
+
+/* JSON Export & Import Backup */
+function exportJsonBackup() {
+  const payload = JSON.stringify(state, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const stamp = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `boing-wedding-planner-backup-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('Exported JSON backup');
+}
+
+function triggerJsonImport() {
+  document.getElementById('json-file-input').click();
+}
+
+function handleJsonFile(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed || !Array.isArray(parsed.modules) || !parsed.wedding) {
+        toast('Invalid wedding planner JSON file');
+        return;
+      }
+      if (!Array.isArray(parsed.invoices)) parsed.invoices = [];
+      if (!Array.isArray(parsed.runOfShow)) parsed.runOfShow = [];
+      if (!Array.isArray(parsed.vendors)) parsed.vendors = [];
+      if (!Array.isArray(parsed.attire)) parsed.attire = [];
+      if (!Array.isArray(parsed.notesList)) parsed.notesList = clone(DEFAULT.notesList);
+      if (!parsed.gallery) parsed.gallery = clone(DEFAULT.gallery);
+      state = parsed;
+      save();
+      refreshHeader();
+      closeSheet();
+      show(currentTab);
+      toast('Imported JSON backup');
+    } catch (err) {
+      toast('Could not read JSON file');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function buildNav() {
+  const sb = document.getElementById('sidebar');
+  const strip = document.getElementById('mobile-strip');
+  const modIds = state.modules.map(m => m.id);
+
+  let sbHtml = `<div class="sidebar-group">Home &amp; Planners</div>
+    <button class="nav-btn ${currentTab === 'overview' ? 'active' : ''}" onclick="show('overview')">
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-btn ${currentTab === 'planners' ? 'active' : ''}" onclick="show('planners')">
+      <span>All Planners</span>
+      <span class="nav-pct num">${state.modules.filter(m => m.starred).length}★</span>
+    </button>
+    <div class="sidebar-group">Wedding Stages</div>`;
+  state.modules.forEach(m => {
+    const p = taskProgress(m);
+    sbHtml += `<button class="nav-btn ${currentTab === m.id ? 'active' : ''}" onclick="show('${m.id}')">
+      <span>${m.starred ? '★ ' : ''}${NAVLABEL[m.id]}</span>
+      <span class="nav-pct num">${p}%</span>
+    </button>`;
+  });
+  sbHtml += `<div class="sidebar-group">Notes, Gallery &amp; Ops</div>
+    <button class="nav-btn ${currentTab === 'notes' ? 'active' : ''}" onclick="show('notes')"><span>Voice Notes &amp; Sync</span><span class="nav-pct num">${state.notesList.length}</span></button>
+    <button class="nav-btn ${currentTab === 'gallery' ? 'active' : ''}" onclick="show('gallery')"><span>Gallery &amp; Albums</span><span class="nav-pct num">${state.gallery.photos.length}</span></button>
+    <button class="nav-btn ${currentTab === 'timeline' ? 'active' : ''}" onclick="show('timeline')"><span>Run-of-Show</span><span class="nav-pct num">${state.runOfShow.length}</span></button>
+    <button class="nav-btn ${currentTab === 'team' ? 'active' : ''}" onclick="show('team')"><span>Team &amp; PICs</span></button>
+    <button class="nav-btn ${currentTab === 'vendors' ? 'active' : ''}" onclick="show('vendors')"><span>Vendors</span><span class="nav-pct num">${state.vendors.length}</span></button>
+    <button class="nav-btn ${currentTab === 'attire' ? 'active' : ''}" onclick="show('attire')"><span>Attire</span><span class="nav-pct num">${state.attire.length}</span></button>
+    <button class="nav-btn ${currentTab === 'invoices' ? 'active' : ''}" onclick="show('invoices')"><span>Invoices &amp; Receipts</span><span class="nav-pct num">${state.invoices.length}</span></button>`;
+  sb.innerHTML = sbHtml;
+
+  const allTabs = ['overview', 'planners', ...modIds, 'notes', 'gallery', 'timeline', 'team', 'vendors', 'attire', 'invoices'];
+  strip.innerHTML = allTabs.map(id => {
+    const m = mod(id);
+    const badge = m ? `<span class="badge num">${taskProgress(m)}%</span>` : '';
+    return `<button class="strip-pill ${currentTab === id ? 'active' : ''}" onclick="show('${id}')">${NAVLABEL[id]}${badge}</button>`;
+  }).join('');
+
+  const eventIds = ['planners', 'nikah', 'tea', 'reception', 'post', 'prep'];
+  const moreIds = ['timeline', 'team', 'vendors', 'attire', 'invoices'];
+  document.querySelectorAll('.bnav-btn').forEach(b => {
+    const k = b.dataset.bnav;
+    const isAct = (k === currentTab) ||
+      (k === 'events' && eventIds.includes(currentTab)) ||
+      (k === 'more' && moreIds.includes(currentTab));
+    b.classList.toggle('active', isAct);
+  });
+}
+
+function show(id) {
+  currentTab = id;
+  buildNav();
+  const main = document.getElementById('main');
+  if (id === 'overview') main.innerHTML = renderOverview();
+  else if (id === 'planners') main.innerHTML = renderAllPlanners();
+  else if (id === 'notes') main.innerHTML = renderNotesStudio();
+  else if (id === 'gallery') main.innerHTML = renderGallery();
+  else if (id === 'timeline') main.innerHTML = renderRunOfShow();
+  else if (id === 'team') main.innerHTML = renderTeam();
+  else if (id === 'vendors') main.innerHTML = renderVendors();
+  else if (id === 'attire') main.innerHTML = renderAttire();
+  else if (id === 'invoices') main.innerHTML = renderInvoices();
+  else main.innerHTML = renderModule(mod(id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Mobile Sheets */
+function openEventsSheet() {
+  const items = state.modules.map(m => {
+    const p = taskProgress(m);
+    return `<button class="sheet-item" onclick="closeSheet();show('${m.id}')">
+      <div><div>${m.starred ? '★ ' : '☆ '}${esc(m.name)}</div><div style="font-size:11.5px;color:var(--muted);font-weight:400;">${esc(m.venue || 'Stage checklist & budget')}</div></div>
+      <span class="status-badge ${p === 100 ? 'good' : 'mid'} num">${p}%</span>
+    </button>`;
+  }).join('');
+  openSheet(`<h3>Wedding Planners</h3><p>Starred planners show on your Dashboard. Tap any stage to open.</p>
+    <div class="sheet-list">
+      ${items}
+      <button class="sheet-item" style="border-style:dashed;" onclick="closeSheet();show('planners')"><span>View All Planners &amp; Star Settings</span><span>→</span></button>
+    </div>`);
+}
+
+function openMoreSheet() {
+  openSheet(`<h3>Logistics, Backup &amp; Tools</h3><p>Manage run-of-show, invoices, JSON backups, or reset data.</p>
+    <div class="sheet-list">
+      <button class="sheet-item" onclick="closeSheet();show('timeline')"><span>Day-Of Run-of-Show (${state.runOfShow.length})</span><span>→</span></button>
+      <button class="sheet-item" onclick="closeSheet();show('invoices')"><span>Invoices &amp; Receipts (${state.invoices.length})</span><span>→</span></button>
+      <button class="sheet-item" onclick="closeSheet();show('vendors')"><span>Vendors Directory (${state.vendors.length})</span><span>→</span></button>
+      <button class="sheet-item" onclick="closeSheet();show('attire')"><span>Attire &amp; Fittings (${state.attire.length})</span><span>→</span></button>
+      <button class="sheet-item" onclick="closeSheet();toggleEnergySaver()"><span>Energy Saver Mode: ${state.wedding.energySaver ? 'ON (Scan Paused)' : 'OFF'}</span><span>⚡</span></button>
+      <button class="sheet-item" onclick="closeSheet();exportJsonBackup()"><span>Export JSON Backup</span><span>⬇</span></button>
+      <button class="sheet-item" onclick="triggerJsonImport()"><span>Import JSON Backup</span><span>⬆</span></button>
+      <button class="sheet-item" onclick="closeSheet();window.print()"><span>Print / Save as PDF</span><span>🖨️</span></button>
+      <button class="sheet-item" onclick="confirmBlankSlate()"><span>Start Blank Slate (0% / RM 0)</span><span>✨</span></button>
+      <button class="sheet-item" onclick="confirmResetDemo()"><span>Restore Sample Wedding Data</span><span>↺</span></button>
+    </div>`);
+}
+
+function confirmBlankSlate() {
+  openSheet(`<h3>Reset to Blank Slate?</h3><p>This sets all task statuses to <b>Not Started (0%)</b> and zeroes out planned/actual RM numbers while keeping your Malay-Chinese checklist structure intact.</p>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn ghost" onclick="closeSheet()">Cancel</button>
+      <button class="btn primary" onclick="applyBlankSlate()">Yes, Zero Out</button>
+    </div>`);
+}
+
+function applyBlankSlate() {
+  state.modules.forEach(m => {
+    m.planned = 0;
+    m.items.forEach(it => it.amt = 0);
+    m.tasks.forEach(t => { t.s = 't'; t.planned = 0; t.actual = 0; });
+  });
+  save();
+  closeSheet();
+  show(currentTab);
+  toast('Reset to blank slate (0% / RM 0)');
+}
+
+function confirmResetDemo() {
+  openSheet(`<h3>Restore Sample Data?</h3><p>This will replace current edits with the original sample wedding figures and checklists.</p>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn ghost" onclick="closeSheet()">Cancel</button>
+      <button class="btn danger" onclick="applyResetDemo()">Restore Demo</button>
+    </div>`);
+}
+
+function applyResetDemo() {
+  state = clone(DEFAULT);
+  save();
+  refreshHeader();
+  closeSheet();
+  show('overview');
+  toast('Sample wedding data restored');
+}
+
+function openSheet(html) {
+  document.getElementById('sheet-content').innerHTML = html;
+  document.getElementById('sheet-backdrop').classList.add('open');
+}
+
+function closeSheet(e) {
+  if (!e || e.target.id === 'sheet-backdrop') {
+    document.getElementById('sheet-backdrop').classList.remove('open');
+  }
+}
+
+/* Starred Planners Toggle */
+function toggleStarModule(mid, ev) {
+  if (ev) ev.stopPropagation();
+  const m = mod(mid);
+  if (!m) return;
+  m.starred = !m.starred;
+  save();
+  buildNav();
+  show(currentTab);
+  toast(m.starred ? `${m.name.split(',')[0]} starred on Dashboard` : `${m.name.split(',')[0]} moved to All Planners`);
+}
+
+/* Dashboard (Overview) */
+function renderOverview() {
+  let tot = 0, done = 0, planned = 0, actual = 0;
+  state.modules.forEach(m => {
+    m.tasks.forEach(t => { tot++; if (t.s === 'd') done++; });
+    planned += +m.planned;
+    actual += moduleActual(m);
+  });
+  const pct = tot ? Math.round(done / tot * 1000) / 10 : 0;
+  const diffDays = Math.ceil((weddingDate() - new Date()) / 86400000);
+  const heroText = diffDays >= 0 ? `${diffDays} days to go` : `${-diffDays} days since the big day 🎉`;
+  const budgetPct = planned ? Math.round(actual / planned * 100) : 0;
+  const bCls = budgetPct >= 90 ? 'low' : budgetPct >= 65 ? 'mid' : 'good';
+
+  const watch = state.modules.filter(m => modPct(m) >= 90);
+  const banner = watch.length
+    ? `<div class="banner-warn">⚠ Nearing or over budget: ${watch.map(m => esc(m.name.split(',')[0])).join(', ')}</div>`
+    : '';
+
+  const budgetLines = state.modules.map(m => {
+    const act = moduleActual(m);
+    const mp = modPct(m);
+    return `<div class="lineitem" onclick="show('${m.id}')">
+      <div>
+        <div style="font-weight:600;">${m.starred ? '★ ' : ''}${esc(m.name.split(',')[0])}</div>
+        <div style="font-size:11.5px;color:var(--muted);">Planned ${fmt(m.planned)} (${mp}%)</div>
+      </div>
+      <b class="num">${fmt(act)}</b>
+    </div>`;
+  }).join('');
+
+  const starredMods = state.modules.filter(m => m.starred);
+  const unstarredCount = state.modules.length - starredMods.length;
+
+  const cards = starredMods.length
+    ? starredMods.map(m => {
+        const t = m.tasks.length;
+        const d = m.tasks.filter(x => x.s === 'd').length;
+        const p = t ? Math.round(d / t * 100) : 0;
+        const dotcls = p === 100 ? 'done' : p > 0 ? 'active' : '';
+        return `<div class="mcard" onclick="show('${m.id}')">
+          <div class="dotb ${dotcls}">${p === 100 ? '✓' : ''}</div>
+          <div class="body">
+            <div class="top">
+              <span class="ttl">${esc(m.name)}</span>
+              <span class="pct-pill num">${p}%</span>
+            </div>
+            <div class="pic">${esc(picSummary(m))}${m.venue ? ' · ' + esc(m.venue) : ''}</div>
+            <div class="pbar"><i style="width:${p}%"></i></div>
+          </div>
+          <button class="star-btn starred" title="Unstar from Dashboard" onclick="toggleStarModule('${m.id}', event)">★</button>
+        </div>`;
+      }).join('')
+    : `<div class="card" style="text-align:center;">
+        <div style="font-weight:700;">No starred planners on Dashboard</div>
+        <p class="scope-text">Star any stage in All Planners to pin it right here.</p>
+        <div class="btn-row" style="justify-content:center;"><button class="btn" onclick="show('planners')">Open All Planners (${state.modules.length})</button></div>
+      </div>`;
+
+  const allPlannersCta = `<div class="btn-row">
+    <button class="btn" onclick="show('planners')">All Planners (${state.modules.length} total${unstarredCount ? ', ' + unstarredCount + ' unstarred' : ''}) →</button>
+    <button class="btn ghost" onclick="show('notes')">Voice Notes (${state.notesList.length})</button>
+    <button class="btn ghost" onclick="show('gallery')">Gallery (${state.gallery.photos.length})</button>
+  </div>`;
+
+  return `
+    ${banner}
+    <div class="hero-grid">
+      <div class="hero-card">
+        <div>
+          <span class="hero-badge">💍 ${esc(state.wedding.halal)}</span>
+          <h2 class="hero-title" style="margin-top:10px;">${heroText}</h2>
+          <div class="hero-meta" style="margin-top:6px;">${fmtDate(state.wedding.date)} · ${esc(state.wedding.venues)}</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12.5px;font-weight:600;color:var(--primary-dk);">Theme: ${esc(state.wedding.theme)}</span>
+          <button class="btn ghost" style="min-height:32px;padding:4px 10px;font-size:12px;" onclick="toggleEnergySaver()">${state.wedding.energySaver ? '⚡ Saver ON' : '⚡ Saver OFF'}</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 style="font-size:16px;">Wedding Details</h2>
+        </div>
+        <div class="fields-grid">
+          <div class="field"><label>Wedding Date</label><input type="date" value="${state.wedding.date}" oninput="updWedding('date',this.value)"></div>
+          <div class="field"><label>Catering Note</label><input type="text" value="${esc(state.wedding.halal)}" oninput="updWedding('halal',this.value)"></div>
+          <div class="field"><label>Theme &amp; Palette</label><input type="text" value="${esc(state.wedding.theme)}" oninput="updWedding('theme',this.value)"></div>
+          <div class="field"><label>Venues Summary</label><input type="text" value="${esc(state.wedding.venues)}" oninput="updWedding('venues',this.value)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-lbl">Overall Progress</div>
+        <div class="kpi-val num">${pct}%</div>
+        <div class="kpi-sub">${done} of ${tot} tasks done</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Banquet Guests</div>
+        <div class="kpi-val num">${confirmedCount(mod('reception').guest)} / ${mod('reception').guest.max}</div>
+        <div class="kpi-sub">Reception confirmed</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Actual Spend</div>
+        <div class="kpi-val num">${fmt(actual)}</div>
+        <div class="kpi-sub">${budgetPct}% of ${fmt(planned)}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Remaining Budget</div>
+        <div class="kpi-val num">${fmt(planned - actual)}</div>
+        <div class="kpi-sub">Manual tracker</div>
+      </div>
+    </div>
+
+    <div class="dash-split">
+      <div class="card">
+        <div class="section-head">
+          <h2>Budget Overview</h2>
+          <span class="status-badge ${bCls} num">${budgetPct}% used</span>
+        </div>
+        <div class="derived" style="margin-top:0;">${fmt(actual)} spent of ${fmt(planned)} planned</div>
+        <div class="pbar" style="margin-bottom:12px;"><i class="${bCls}" style="width:${Math.min(budgetPct, 100)}%"></i></div>
+        ${budgetLines}
+        <div class="btn-row">
+          <button class="btn" onclick="exportJsonBackup()">Export JSON</button>
+          <button class="btn ghost" onclick="triggerJsonImport()">Import JSON</button>
+          <button class="btn ghost" onclick="confirmBlankSlate()">Reset Blank</button>
+          <button class="btn ghost" onclick="window.print()">Print / PDF</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <h2>Starred Planners (★)</h2>
+          <span style="font-size:12px;color:var(--muted);">${starredMods.length} pinned</span>
+        </div>
+        ${cards}
+        ${allPlannersCta}
+      </div>
+    </div>
+  `;
+}
+
+function updWedding(f, v) {
+  state.wedding[f] = v;
+  save();
+  refreshHeader();
+  if (f === 'date' && currentTab === 'overview') show('overview');
+}
+
+/* All Planners Hub (Starred vs Unstarred) */
+function renderAllPlanners() {
+  const rows = state.modules.map(m => {
+    const p = taskProgress(m);
+    const act = moduleActual(m);
+    return `<div class="mcard" onclick="show('${m.id}')">
+      <div class="dotb ${p === 100 ? 'done' : p > 0 ? 'active' : ''}">${p === 100 ? '✓' : ''}</div>
+      <div class="body">
+        <div class="top">
+          <span class="ttl">${esc(m.name)}</span>
+          <span class="pct-pill num">${p}% · ${fmt(act)}</span>
+        </div>
+        <div class="pic">${esc(m.scope)}</div>
+        <div class="pbar"><i style="width:${p}%"></i></div>
+      </div>
+      <button class="star-btn ${m.starred ? 'starred' : ''}" title="${m.starred ? 'Shown on Dashboard' : 'Hidden from Dashboard'}" onclick="toggleStarModule('${m.id}', event)">${m.starred ? '★' : '☆'}</button>
+    </div>`;
+  }).join('');
+
+  return `
+    <div class="card warm">
+      <h2>All Wedding Planners</h2>
+      <p class="scope-text">Tap <b>★</b> to show a planner on your Home Dashboard, or <b>☆</b> to keep it in the full planners list so your dashboard stays clean.</p>
+    </div>
+    ${rows}
+  `;
+}
+
+/* Notes, Voice Record, Beautify & Calendar Sync */
+let recognitionInstance = null;
+let activeVoiceNoteIdx = null;
+
+function renderNotesStudio() {
+  const cards = state.notesList.map((n, idx) => {
+    const bulletsHtml = (n.beautified && n.beautified.length)
+      ? `<ul>${n.beautified.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`
+      : `<div class="photo-meta">Tap "Beautify Note" to polish messy thoughts or voice transcripts into clean action bullets.</div>`;
+
+    const stageOpts = ['Preparation', 'Nikah', 'Tea Ceremony', 'Reception', 'Post-Wedding']
+      .map(st => `<option value="${st}" ${n.targetStage === st ? 'selected' : ''}>${st}</option>`).join('');
+
+    const isListening = activeVoiceNoteIdx === idx;
+    const cs = n.calendarSync || { title: n.title || 'Wedding Note Event', date: state.wedding.date, time: '10:00', synced: false };
+
+    return `<div class="note-card">
+      <div class="note-head">
+        <input type="text" class="inline-edit note-title-inp" value="${esc(n.title)}" placeholder="Note title..." oninput="updNote(${idx},'title',this.value)">
+        <select class="pill-select" style="background:var(--soft);color:var(--primary-dk);" onchange="updNote(${idx},'targetStage',this.value)">${stageOpts}</select>
+        <button class="del-btn" onclick="delNote(${idx})" title="Delete note">×</button>
+      </div>
+
+      <textarea class="notesarea" id="note-raw-${idx}" placeholder="Type rough notes or tap Voice Record to speak..." oninput="updNote(${idx},'raw',this.value)">${esc(n.raw)}</textarea>
+
+      <div class="btn-row">
+        <button class="btn ${isListening ? 'voice-active' : 'primary'}" onclick="toggleVoiceRecord(${idx})">${isListening ? '🎙️ Listening… Tap to Stop' : '🎤 Voice Record'}</button>
+        <button class="btn" onclick="beautifyNote(${idx})">✨ Beautify Note</button>
+        <button class="btn ghost" onclick="promoteNoteToTask(${idx})">+ Add Bullet to Stage Tasks</button>
+      </div>
+
+      <div class="beautified-box">
+        <div style="font-size:11.5px;font-weight:700;color:var(--primary-dk);text-transform:uppercase;letter-spacing:0.04em;">Beautified Summary &amp; Action Bullets</div>
+        ${bulletsHtml}
+      </div>
+
+      <div class="beautified-box" style="background:var(--card);border-style:solid;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <b style="font-size:13px;">📅 Calendar Event Sync</b>
+          <span class="status-badge ${cs.synced ? 'good' : 'mid'}">${cs.synced ? 'Exported / Synced' : 'Ready to Sync'}</span>
+        </div>
+        <div class="fields-grid three">
+          <div class="field"><label>Event Title</label><input type="text" value="${esc(cs.title)}" oninput="updCalSync(${idx},'title',this.value)"></div>
+          <div class="field"><label>Date</label><input type="date" value="${esc(cs.date)}" oninput="updCalSync(${idx},'date',this.value)"></div>
+          <div class="field"><label>Time</label><input type="time" value="${esc(cs.time)}" oninput="updCalSync(${idx},'time',this.value)"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="downloadIcsEvent(${idx})">📥 Add to Calendar (.ics)</button>
+          <button class="btn ghost" onclick="addCalToRunOfShow(${idx})">+ Push to Run-of-Show</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div class="card warm">
+      <h2>Notes, Voice Record, Beautify &amp; Calendar</h2>
+      <p class="scope-text">Speak or type rough wedding notes, beautify them into crisp action points, push bullets to tasks, or export a calendar event (.ics) / run-of-show slot.</p>
+    </div>
+    <div class="card">
+      ${cards || '<p class="derived">No notes yet.</p>'}
+      <div class="btn-row">
+        <button class="btn primary" onclick="addNote()">+ New Note</button>
+      </div>
+    </div>
+  `;
+}
+
+function addNote() {
+  state.notesList.unshift({
+    id: 'n-' + Date.now(),
+    title: 'New Wedding Note',
+    raw: '',
+    beautified: [],
+    targetStage: 'Reception',
+    calendarSync: { title: 'Wedding Planning Session', date: state.wedding.date, time: '10:00', synced: false }
+  });
+  save();
+  show('notes');
+}
+
+function delNote(idx) {
+  state.notesList.splice(idx, 1);
+  save();
+  show('notes');
+}
+
+function updNote(idx, field, val) {
+  state.notesList[idx][field] = val;
+  save();
+}
+
+function updCalSync(idx, field, val) {
+  if (!state.notesList[idx].calendarSync) {
+    state.notesList[idx].calendarSync = { title: '', date: state.wedding.date, time: '10:00', synced: false };
+  }
+  state.notesList[idx].calendarSync[field] = val;
+  save();
+}
+
+function toggleVoiceRecord(idx) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    toast('Speech recognition not supported in this browser — type or paste notes directly');
+    return;
+  }
+  if (activeVoiceNoteIdx === idx && recognitionInstance) {
+    recognitionInstance.stop();
+    activeVoiceNoteIdx = null;
+    show('notes');
+    return;
+  }
+  if (recognitionInstance) {
+    try { recognitionInstance.stop(); } catch (e) {}
+  }
+  const rec = new SpeechRec();
+  rec.lang = 'en-MY';
+  rec.interimResults = false;
+  rec.continuous = false;
+  activeVoiceNoteIdx = idx;
+  recognitionInstance = rec;
+  show('notes');
+
+  rec.onresult = function(event) {
+    const transcript = Array.from(event.results).map(r => r[0].transcript).join(' ').trim();
+    if (transcript) {
+      const prev = state.notesList[idx].raw ? state.notesList[idx].raw.trim() + ' ' : '';
+      state.notesList[idx].raw = prev + transcript;
+      save();
+      toast('Voice note captured');
+    }
+  };
+  rec.onerror = function() {
+    toast('Voice input ended or unavailable');
+  };
+  rec.onend = function() {
+    activeVoiceNoteIdx = null;
+    recognitionInstance = null;
+    show('notes');
+  };
+  rec.start();
+}
+
+function beautifyNote(idx) {
+  const raw = (state.notesList[idx].raw || '').trim();
+  if (!raw) {
+    toast('Add some note text or record voice first');
+    return;
+  }
+  const chunks = raw
+    .split(/\n+|,|;|\band\b|\bthen\b|\bnext\b/i)
+    .map(s => s.trim())
+    .filter(Boolean)
+    .map(s => {
+      const clean = s.replace(/^[-•*]\s*/, '');
+      return clean.charAt(0).toUpperCase() + clean.slice(1);
+    });
+  state.notesList[idx].beautified = chunks.length ? chunks : [raw.charAt(0).toUpperCase() + raw.slice(1)];
+  if (!state.notesList[idx].title || state.notesList[idx].title === 'New Wedding Note') {
+    state.notesList[idx].title = chunks[0].slice(0, 42);
+  }
+  save();
+  show('notes');
+  toast('Note beautified into clean bullets');
+}
+
+function promoteNoteToTask(idx) {
+  const n = state.notesList[idx];
+  const bullets = (n.beautified && n.beautified.length) ? n.beautified : (n.raw ? [n.raw.trim()] : []);
+  if (!bullets.length) {
+    toast('Nothing to add to tasks');
+    return;
+  }
+  const stageMap = {
+    Preparation: 'prep',
+    Nikah: 'nikah',
+    'Tea Ceremony': 'tea',
+    Reception: 'reception',
+    'Post-Wedding': 'post'
+  };
+  const targetMod = mod(stageMap[n.targetStage] || 'reception');
+  bullets.forEach(b => {
+    targetMod.tasks.push(tk('From Notes', b, 'Both', '', n.title || '', 't', 0, 0));
+  });
+  save();
+  toast(`Added ${bullets.length} task(s) to ${targetMod.name.split(',')[0]}`);
+}
+
+function downloadIcsEvent(idx) {
+  const n = state.notesList[idx];
+  const cs = n.calendarSync || { title: n.title || 'Wedding Event', date: state.wedding.date, time: '10:00' };
+  const dateClean = (cs.date || state.wedding.date || '2026-10-18').replace(/-/g, '');
+  const timeParts = (cs.time || '10:00').split(':');
+  const hh = String(timeParts[0] || '10').padStart(2, '0');
+  const mm = String(timeParts[1] || '00').padStart(2, '0');
+  const dtStart = `${dateClean}T${hh}${mm}00`;
+  const endHh = String((parseInt(hh, 10) + 1) % 24).padStart(2, '0');
+  const dtEnd = `${dateClean}T${endHh}${mm}00`;
+  const desc = (n.beautified && n.beautified.length ? n.beautified.join(' | ') : (n.raw || '')).replace(/\r?\n/g, ' ');
+
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Boing Couple Wedding Planner//EN',
+    'BEGIN:VEVENT',
+    `UID:boing-${Date.now()}-${idx}@weddingplanner`,
+    `DTSTART:${dtStart}`,
+    `DTEND:${dtEnd}`,
+    `SUMMARY:${(cs.title || 'Wedding Event').replace(/\r?\n/g, ' ')}`,
+    `DESCRIPTION:${desc}`,
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${(cs.title || 'wedding-event').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  n.calendarSync.synced = true;
+  save();
+  show('notes');
+  toast('Downloaded .ics calendar invite');
+}
+
+function addCalToRunOfShow(idx) {
+  const n = state.notesList[idx];
+  const cs = n.calendarSync || { title: n.title || 'Event', date: state.wedding.date, time: '10:00' };
+  state.runOfShow.push({
+    time: cs.time || '10:00',
+    segment: n.targetStage || 'Wedding',
+    title: cs.title || n.title || 'Synced Note Event',
+    pic: 'Couple',
+    notes: cs.date ? `Date: ${cs.date}` : ''
+  });
+  n.calendarSync.synced = true;
+  save();
+  show('notes');
+  toast('Added to Day-Of Run-of-Show');
+}
+
+/* Smart Gallery Sorter, Junk Review & Date-Based Auto-Albums */
+function triggerGalleryUpload() {
+  if (state.wedding.energySaver) {
+    toast('Energy Saver is ON — turn it off to import/scan photos');
+    return;
+  }
+  document.getElementById('gallery-file-input').click();
+}
+
+function handleGalleryFiles(event) {
+  const files = Array.from(event.target.files || []);
+  if (!files.length) return;
+  files.forEach((f, i) => {
+    const isoDate = (f.lastModified ? new Date(f.lastModified) : new Date()).toISOString().slice(0, 10);
+    const lower = f.name.toLowerCase();
+    const isJunk = lower.includes('blur') || lower.includes('dup') || lower.includes('screen') || lower.includes('junk') || f.size < 12000;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const photo = {
+        id: 'p-' + Date.now() + '-' + i,
+        title: f.name,
+        date: isoDate,
+        event: isJunk ? 'Unknown / Junk Candidate' : 'Imported Photo',
+        kind: isJunk ? 'junk' : 'event',
+        junkScore: isJunk ? 82 : 8,
+        emoji: isJunk ? '🗑️' : '📷',
+        src: ev.target.result,
+        albumIds: [],
+        kept: !isJunk
+      };
+      autoAssignPhotoToDateAlbums(photo);
+      state.gallery.photos.unshift(photo);
+      save();
+      if (currentTab === 'gallery') show('gallery');
+    };
+    reader.readAsDataURL(f);
+  });
+  toast(`Imported ${files.length} photo(s) & sorted by date/junk`);
+  event.target.value = '';
+}
+
+function autoAssignPhotoToDateAlbums(photo) {
+  if (!photo.date) return;
+  state.gallery.albums.forEach(alb => {
+    if (!alb.autoSync) return;
+    const afterStart = !alb.startDate || photo.date >= alb.startDate;
+    const beforeEnd = !alb.endDate || photo.date <= alb.endDate;
+    if (afterStart && beforeEnd && !photo.albumIds.includes(alb.id)) {
+      photo.albumIds.push(alb.id);
+    }
+  });
+}
+
+function runAutoAlbumSync() {
+  if (state.wedding.energySaver) {
+    toast('Energy Saver is ON — gallery scanning paused');
+    return;
+  }
+  let assigned = 0;
+  state.gallery.photos.forEach(p => {
+    const beforeLen = p.albumIds.length;
+    autoAssignPhotoToDateAlbums(p);
+    if (p.albumIds.length > beforeLen) assigned++;
+  });
+  save();
+  show('gallery');
+  toast(`Auto-sorted ${assigned} photo(s) into matching date albums`);
+}
+
+function addDateAlbum() {
+  const nameEl = document.getElementById('new-alb-name');
+  const startEl = document.getElementById('new-alb-start');
+  const endEl = document.getElementById('new-alb-end');
+  const name = (nameEl && nameEl.value.trim()) || 'Custom Date Album';
+  const startDate = (startEl && startEl.value) || state.wedding.date;
+  const endDate = (endEl && endEl.value) || state.wedding.date;
+  const newAlb = {
+    id: 'alb-' + Date.now(),
+    name,
+    startDate,
+    endDate,
+    autoSync: true
+  };
+  state.gallery.albums.push(newAlb);
+  state.gallery.photos.forEach(p => autoAssignPhotoToDateAlbums(p));
+  save();
+  show('gallery');
+  toast(`Created "${name}" & matched date photos`);
+}
+
+function setPhotoKind(pid, kind) {
+  const p = state.gallery.photos.find(x => x.id === pid);
+  if (!p) return;
+  p.kind = kind;
+  p.kept = kind !== 'junk';
+  p.junkScore = kind === 'junk' ? 85 : 5;
+  save();
+  show('gallery');
+}
+
+function deletePhoto(pid) {
+  state.gallery.photos = state.gallery.photos.filter(x => x.id !== pid);
+  save();
+  show('gallery');
+  toast('Removed photo');
+}
+
+function renderGallery() {
+  const saverBanner = state.wedding.energySaver
+    ? `<div class="banner-rush"><span>⚡ Energy Saver Mode is ON — automatic gallery scanning is paused.</span><button class="btn ghost" style="min-height:32px;padding:4px 10px;" onclick="toggleEnergySaver()">Turn Off</button></div>`
+    : '';
+
+  const filters = [
+    { k: 'all', l: 'All Photos' },
+    { k: 'date', l: 'By Date' },
+    { k: 'event', l: 'By Event' },
+    { k: 'junk', l: 'Unknown / Junk Queue' }
+  ];
+
+  const filterBar = filters.map(f =>
+    `<button class="filter-pill ${galleryFilter === f.k ? 'active' : ''}" onclick="galleryFilter='${f.k}';show('gallery')">${f.l}</button>`
+  ).join('');
+
+  const albumBar = `<button class="filter-pill ${selectedAlbumId === 'all' ? 'active' : ''}" onclick="selectedAlbumId='all';show('gallery')">All Albums</button>` +
+    state.gallery.albums.map(a => {
+      const cnt = state.gallery.photos.filter(p => p.albumIds.includes(a.id)).length;
+      return `<button class="filter-pill ${selectedAlbumId === a.id ? 'active' : ''}" onclick="selectedAlbumId='${a.id}';show('gallery')">${esc(a.name)} (${cnt})</button>`;
+    }).join('');
+
+  let filtered = state.gallery.photos.slice();
+  if (selectedAlbumId !== 'all') {
+    filtered = filtered.filter(p => p.albumIds.includes(selectedAlbumId));
+  }
+  if (galleryFilter === 'date') {
+    filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  } else if (galleryFilter === 'event') {
+    filtered = filtered.filter(p => p.kind !== 'junk');
+  } else if (galleryFilter === 'junk') {
+    filtered = filtered.filter(p => p.kind === 'junk');
+  }
+
+  const photoCards = filtered.map(p => {
+    const albumNames = p.albumIds.map(id => {
+      const found = state.gallery.albums.find(a => a.id === id);
+      return found ? found.name : '';
+    }).filter(Boolean).join(', ');
+
+    const thumb = p.src
+      ? `<img src="${p.src}" alt="${esc(p.title)}">`
+      : `<span>${p.emoji || '🖼️'}</span>`;
+
+    return `<div class="photo-card">
+      <div class="photo-thumb">${thumb}</div>
+      <div class="photo-body">
+        <div style="font-weight:700;font-size:12.5px;word-break:break-word;">${esc(p.title)}</div>
+        <div class="photo-meta">📅 ${esc(p.date || 'No date')} · ${esc(p.event || 'General')}</div>
+        <div class="photo-meta">${p.kind === 'junk' ? `<span class="status-badge low">Junk ${p.junkScore || 80}%</span>` : `<span class="status-badge good">Kept / Event</span>`}</div>
+        <div class="photo-meta">Album: ${esc(albumNames || 'None yet')}</div>
+        <div class="btn-row" style="margin-top:auto;">
+          ${p.kind === 'junk'
+            ? `<button class="btn" style="min-height:30px;padding:3px 8px;font-size:11.5px;" onclick="setPhotoKind('${p.id}','event')">Keep</button>`
+            : `<button class="btn ghost" style="min-height:30px;padding:3px 8px;font-size:11.5px;" onclick="setPhotoKind('${p.id}','junk')">Mark Junk</button>`}
+          <button class="btn danger" style="min-height:30px;padding:3px 8px;font-size:11.5px;" onclick="deletePhoto('${p.id}')">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const albumCards = state.gallery.albums.map(a => {
+    const cnt = state.gallery.photos.filter(p => p.albumIds.includes(a.id)).length;
+    return `<div class="album-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <b>${esc(a.name)}</b>
+        <span class="status-badge good num">${cnt} photo(s) matched</span>
+      </div>
+      <div class="photo-meta" style="margin-top:4px;">Date Window: <b>${esc(a.startDate || 'Any')}</b> → <b>${esc(a.endDate || 'Any')}</b> · Auto-populate: <b>${a.autoSync ? 'ON' : 'OFF'}</b></div>
+    </div>`;
+  }).join('');
+
+  return `
+    ${saverBanner}
+    <div class="card warm">
+      <h2>Gallery Sorter, Junk Queue &amp; Date Albums</h2>
+      <p class="scope-text">Sort photos by date or event, review unknown/junk candidates before removing, and create date-bound albums that automatically group matching photos.</p>
+      <div class="btn-row">
+        <button class="btn primary" onclick="triggerGalleryUpload()">+ Import / Scan Photos</button>
+        <button class="btn" onclick="runAutoAlbumSync()">↻ Match Photos to Date Albums</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head" style="margin-bottom:10px;"><h2 style="font-size:16px;">Date-Based Auto-Albums</h2></div>
+      ${albumCards}
+      <div class="fields-grid three" style="margin-top:10px;">
+        <div class="field"><label>New Album Name</label><input type="text" id="new-alb-name" placeholder="e.g. Nikah & Fitting Week"></div>
+        <div class="field"><label>Start Date</label><input type="date" id="new-alb-start" value="${state.wedding.date}"></div>
+        <div class="field"><label>End Date</label><input type="date" id="new-alb-end" value="${state.wedding.date}"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="addDateAlbum()">+ Create Date Album</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">${filterBar}</div>
+      <div class="filter-bar">${albumBar}</div>
+      <div class="gallery-grid">${photoCards || '<p class="derived">No photos in this view.</p>'}</div>
+    </div>
+  `;
+}
+
+/* Day-Of Run-of-Show View */
+function renderRunOfShow() {
+  const rows = state.runOfShow.map((r, i) => `
+    <div class="entry-card">
+      <input type="text" class="input-box" style="flex:0 1 110px;" value="${esc(r.time || '')}" placeholder="09:00 AM" oninput="updRun(${i},'time',this.value)">
+      <input type="text" class="input-box" style="flex:0 1 130px;" value="${esc(r.segment || '')}" placeholder="Nikah / Tea / Banquet" oninput="updRun(${i},'segment',this.value)">
+      <input type="text" class="input-box" style="flex:2 1 180px;" value="${esc(r.title || '')}" placeholder="Moment / activity" oninput="updRun(${i},'title',this.value)">
+      <input type="text" class="input-box" style="flex:1 1 130px;" value="${esc(r.pic || '')}" placeholder="PIC" oninput="updRun(${i},'pic',this.value)">
+      <input type="text" class="input-box" style="flex:2 1 180px;" value="${esc(r.notes || '')}" placeholder="Cues / items needed" oninput="updRun(${i},'notes',this.value)">
+      <button class="del-btn" onclick="delRun(${i})" title="Remove slot">×</button>
+    </div>
+  `).join('');
+
+  return `
+    <div class="card warm">
+      <h2>Day-Of Run-of-Show Timeline</h2>
+      <p class="scope-text">Sequence time blocks across Nikah, Chinese Tea Ceremony, Halal Reception, and wrap-up so PICs stay synced.</p>
+    </div>
+    <div class="card">
+      <div id="runlist">${rows || '<p class="derived">No timeline slots yet.</p>'}</div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="addRun()">+ Add time slot</button>
+      </div>
+    </div>
+  `;
+}
+
+function addRun() {
+  state.runOfShow.push({ time: '', segment: '', title: '', pic: '', notes: '' });
+  save();
+  show('timeline');
+}
+function delRun(i) { state.runOfShow.splice(i, 1); save(); show('timeline'); }
+function updRun(i, f, v) { state.runOfShow[i][f] = v; save(); }
+
+/* Team View */
+function renderTeam() {
+  return `
+    <div class="card warm">
+      <h2>Team &amp; Persons in Charge (PIC)</h2>
+      <p class="scope-text">Everyone helping coordinate each stage of your Malay-Chinese celebration.</p>
+    </div>
+    ${state.modules.map(m => `
+      <div class="card">
+        <div class="section-head">
+          <h2 style="font-size:16px;">${esc(m.name)}</h2>
+          <button class="btn" onclick="show('${m.id}')">Open Stage →</button>
+        </div>
+        <div id="piclist-${m.id}">${picRows(m.id, m)}</div>
+        <div class="btn-row">
+          <button class="btn" onclick="addPic('${m.id}')">+ Add person</button>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+/* Tasks & Categories */
+function categories(m) {
+  const seen = [];
+  m.tasks.forEach(t => { if (!seen.includes(t.cat)) seen.push(t.cat); });
+  return seen;
+}
+
+function statusSelect(mid, i, s) {
+  const opts = Object.keys(ST).map(k => `<option value="${k}" ${k === s ? 'selected' : ''}>${ST[k].l}</option>`).join('');
+  return `<select class="pill-select" style="background:${ST[s].bg};color:${ST[s].fg}" onchange="updTask('${mid}',${i},'s',this.value)">${opts}</select>`;
+}
+
+function taskCard(mid, t, i) {
+  const rem = (+t.planned || 0) - (+t.actual || 0);
+  const overdue = t.due && t.s !== 'd' && new Date(t.due) < today();
+  return `<div class="tcard">
+    <div class="r1">
+      ${statusSelect(mid, i, t.s)}
+      <input type="text" class="inline-edit" value="${esc(t.n)}" oninput="updTask('${mid}',${i},'n',this.value)">
+      <button class="del-btn" onclick="delTask('${mid}',${i})" title="Delete task">×</button>
+    </div>
+    <div class="r2">
+      <div class="mf"><label>Owner</label><input type="text" value="${esc(t.owner)}" placeholder="Bride / Groom / Both" oninput="updTask('${mid}',${i},'owner',this.value)"></div>
+      <div class="mf"><label>PIC</label><input type="text" value="${esc(t.pic)}" placeholder="Person in charge" oninput="updTask('${mid}',${i},'pic',this.value)"></div>
+      <div class="mf mf-notes"><label>Notes</label><input type="text" value="${esc(t.notes)}" placeholder="Details, clinic, requirements..." oninput="updTask('${mid}',${i},'notes',this.value)"></div>
+    </div>
+    <div class="r3">
+      <div class="moneyf"><span>Planned RM</span><input class="num" type="number" value="${t.planned}" oninput="updTask('${mid}',${i},'planned',this.value)"></div>
+      <div class="moneyf"><span>Actual RM</span><input class="num" type="number" value="${t.actual}" oninput="updTask('${mid}',${i},'actual',this.value)"></div>
+      <div class="duef ${overdue ? 'overdue' : ''}">${overdue ? '⚠ Overdue' : 'Due'} <input type="date" value="${t.due || ''}" oninput="updTask('${mid}',${i},'due',this.value)"></div>
+      <span class="rem num" id="rem-${mid}-${i}">Rem ${fmt(rem)}</span>
+    </div>
+  </div>`;
+}
+
+function renderTasks(m) {
+  const cats = categories(m);
+  let visibleCount = 0;
+
+  const html = cats.map(cat => {
+    const allInCat = m.tasks.map((t, i) => ({ t, i })).filter(x => x.t.cat === cat);
+    const filtered = rushMode ? allInCat.filter(x => x.t.s !== 'd') : allInCat;
+    visibleCount += filtered.length;
+    if (rushMode && filtered.length === 0) return '';
+
+    const doneInCat = allInCat.filter(x => x.t.s === 'd').length;
+    const rows = filtered.map(x => taskCard(m.id, x.t, x.i)).join('');
+    return `<div class="catgroup">
+      <div class="cathead">
+        <input type="text" class="inline-edit" value="${esc(cat)}" oninput="renameCat('${m.id}','${esc(cat)}',this.value)">
+        <span class="cat-count num">${doneInCat}/${allInCat.length} done</span>
+      </div>
+      ${rows}
+      <div class="btn-row">
+        <button class="btn" onclick="addTask('${m.id}','${esc(cat)}')">+ Add task to ${esc(cat)}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (rushMode && visibleCount === 0) {
+    return `<div class="card warm" style="text-align:center;">
+      <b>All tasks in this stage are Done! 🎉</b>
+      <p class="scope-text">Turn off Rush Mode to view completed items or add new tasks.</p>
+    </div>`;
+  }
+
+  return html + `<button class="btn ghost" onclick="addCategory('${m.id}')">+ Add new category</button>`;
+}
+
+function itemRows(mid, m) {
+  if (!m.items.length) return `<p class="derived" style="margin:0;">No lump-sum items added yet.</p>`;
+  return m.items.map((it, i) => `<div class="entry-card">
+    <input type="text" class="inline-edit" value="${esc(it.n)}" oninput="updItem('${mid}',${i},'n',this.value)" style="flex:1;min-width:160px;">
+    <div class="moneyf"><span>RM</span><input class="num" type="number" value="${it.amt}" oninput="updItem('${mid}',${i},'amt',this.value)" style="width:82px;"></div>
+    <button class="del-btn" onclick="delItem('${mid}',${i})" title="Remove item">×</button>
+  </div>`).join('');
+}
+
+function picRows(mid, m) {
+  if (!m.picList.length) return `<p class="derived" style="margin:0;">No PICs assigned yet.</p>`;
+  return m.picList.map((p, i) => `<div class="entry-card">
+    <input type="text" class="input-box" style="flex:1 1 140px;" value="${esc(p.name)}" placeholder="Name" oninput="updPic('${mid}',${i},'name',this.value)">
+    <input type="text" class="input-box" style="flex:2 1 180px;" value="${esc(p.role)}" placeholder="Role / phone contact" oninput="updPic('${mid}',${i},'role',this.value)">
+    <button class="del-btn" onclick="delPic('${mid}',${i})" title="Remove person">×</button>
+  </div>`).join('');
+}
+
+function guestRows(mid, g) {
+  return g.list.map((e, i) => `<div class="entry-card">
+    <input type="checkbox" class="check" ${e.c ? 'checked' : ''} onchange="updGuestEntry('${mid}',${i},'c',this.checked)" title="Confirmed">
+    <input type="text" class="input-box" style="flex:2 1 180px;" value="${esc(e.n)}" placeholder="Guest / Family name" oninput="updGuestEntry('${mid}',${i},'n',this.value)">
+    <div class="moneyf" title="Number of Pax"><span>Pax</span><input class="num" type="number" value="${e.pax}" oninput="updGuestEntry('${mid}',${i},'pax',this.value)" style="width:46px;"></div>
+    <div class="moneyf" title="Table Number"><span>Tbl</span><input class="num" type="number" value="${esc(e.table || '')}" placeholder="-" oninput="updGuestEntry('${mid}',${i},'table',this.value)" style="width:46px;"></div>
+    <button class="del-btn" onclick="delGuestEntry('${mid}',${i})" title="Remove guest">×</button>
+  </div>`).join('');
+}
+
+function guestSection(m) {
+  const mid = m.id, g = m.guest;
+  const conf = confirmedCount(g);
+  const gpct = g.max ? Math.min(Math.round(conf / g.max * 100), 100) : 0;
+  return `<div class="card">
+    <div class="section-head">
+      <h2>Guest List &amp; Seating</h2>
+      <span class="status-badge ${conf > g.max ? 'low' : 'good'} num" id="gbadge-${mid}">${conf} / ${g.max} pax</span>
+    </div>
+    <div class="pbar" style="margin-bottom:12px;"><i id="gbar-${mid}" class="${conf > g.max ? 'low' : 'good'}" style="width:${gpct}%"></i></div>
+    <div class="fields-grid" style="max-width:220px;margin-bottom:10px;">
+      <div class="field"><label>Max Capacity Cap</label><input class="num" type="number" value="${g.max}" oninput="updGuestMax('${mid}',this.value)"></div>
+    </div>
+    <div id="glist-${mid}">${guestRows(mid, g)}</div>
+    <div class="btn-row">
+      <button class="btn" onclick="addGuestEntry('${mid}')">+ Add guest group</button>
+    </div>
+    <div class="derived" id="gsum-${mid}">${m.venue ? esc(m.venue) + ' · ' : ''}${conf}/${g.max} confirmed · table # is optional</div>
+  </div>`;
+}
+
+/* Single Module / Stage View */
+function renderModule(m) {
+  const idx = state.modules.findIndex(x => x.id === m.id);
+  const prevMod = idx > 0 ? state.modules[idx - 1] : null;
+  const nextMod = idx < state.modules.length - 1 ? state.modules[idx + 1] : null;
+
+  const t = m.tasks.length;
+  const d = m.tasks.filter(x => x.s === 'd').length;
+  const a = m.tasks.filter(x => x.s === 'a').length;
+  const ns = m.tasks.filter(x => x.s === 't').length;
+  const p = t ? Math.round(d / t * 100) : 0;
+
+  const actual = moduleActual(m), rem = m.planned - actual, pct = modPct(m);
+  const status = pct >= 90 ? 'low' : pct >= 60 ? 'mid' : 'good';
+
+  const rushNotice = rushMode
+    ? `<div class="banner-rush"><span>⚡ Rush Mode active — hiding ${d} completed task(s)</span><button class="btn ghost" style="min-height:32px;padding:4px 10px;" onclick="toggleRush()">Show All</button></div>`
+    : '';
+
+  return `
+    <div class="mod-nav-bar">
+      <button class="btn ghost" onclick="show('overview')">← Dashboard</button>
+      <div class="mod-pager">
+        <button class="star-btn ${m.starred ? 'starred' : ''}" title="Pin to Dashboard" onclick="toggleStarModule('${m.id}', event)">${m.starred ? '★' : '☆'}</button>
+        ${prevMod ? `<button class="btn ghost" onclick="show('${prevMod.id}')">‹ ${NAVLABEL[prevMod.id]}</button>` : ''}
+        ${nextMod ? `<button class="btn ghost" onclick="show('${nextMod.id}')">${NAVLABEL[nextMod.id]} ›</button>` : ''}
+      </div>
+    </div>
+
+    ${rushNotice}
+
+    <div class="card warm">
+      <div class="section-head">
+        <h2>${esc(m.name)}</h2>
+        <span class="status-badge ${p === 100 ? 'good' : 'mid'} num">${p}% Done</span>
+      </div>
+      <p class="scope-text">${esc(m.scope)}</p>
+      <div class="pbar"><i style="width:${p}%"></i></div>
+      <div class="mod-summary-strip">
+        <div class="ms-item"><span>Tasks</span><b class="num">${d}/${t} (${a} active, ${ns} todo)</b></div>
+        <div class="ms-item"><span>Planned Budget</span><b class="num">${fmt(m.planned)}</b></div>
+        <div class="ms-item"><span>Actual Spend</span><b class="num" id="ms-act-${m.id}">${fmt(actual)}</b></div>
+        <div class="ms-item"><span>Remaining</span><b class="num" id="ms-rem-${m.id}">${fmt(rem)}</b></div>
+      </div>
+    </div>
+
+    <div class="dash-split">
+      <div class="card">
+        <div class="section-head"><h2 style="font-size:16px;">Event Details</h2></div>
+        <div class="fields-grid three">
+          <div class="field"><label>Venue / Location</label><input type="text" value="${esc(m.venue)}" oninput="updDetail('${m.id}','venue',this.value)"></div>
+          <div class="field"><label>Date</label><input type="date" value="${m.date}" oninput="updDetail('${m.id}','date',this.value)"></div>
+          <div class="field"><label>Time</label><input type="text" placeholder="e.g. 10:00 AM" value="${esc(m.time)}" oninput="updDetail('${m.id}','time',this.value)"></div>
+        </div>
+        <div style="margin-top:12px;">
+          <label style="display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px;">Stage Notes</label>
+          <textarea class="notesarea" placeholder="Freeform notes, cultural reminders, checklist specifics..." oninput="updDetail('${m.id}','notes',this.value)">${esc(m.notes)}</textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head"><h2 style="font-size:16px;">Persons in Charge (PIC)</h2></div>
+        <div id="piclist-${m.id}">${picRows(m.id, m)}</div>
+        <div class="btn-row">
+          <button class="btn" onclick="addPic('${m.id}')">+ Add person</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Checklist &amp; Tasks</h2>
+    </div>
+    <div id="tasks-${m.id}">${renderTasks(m)}</div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>Stage Budget &amp; Lump-Sum Items</h2>
+        <span class="status-badge ${status}" id="tag-${m.id}">${status === 'low' ? 'Watch' : status === 'mid' ? 'On track' : 'Healthy'}</span>
+      </div>
+      <div id="itemlist-${m.id}">${itemRows(m.id, m)}</div>
+      <div class="btn-row">
+        <button class="btn" onclick="addItem('${m.id}')">+ Add lump-sum item</button>
+      </div>
+      <div class="fields-grid" style="max-width:240px;margin-top:12px;">
+        <div class="field"><label>Stage Planned Budget (RM)</label><input class="num" type="number" value="${m.planned}" oninput="updPlanned('${m.id}',this.value)"></div>
+      </div>
+      <div class="derived num" id="bd-${m.id}">Actual ${fmt(actual)} · Remaining ${fmt(rem)} · ${pct}% spent</div>
+    </div>
+
+    ${m.guest ? guestSection(m) : ''}
+  `;
+}
+
+/* Vendors View */
+function vendorRow(v, i) {
+  const st = VST[v.status];
+  const opts = Object.keys(VST).map(k => `<option value="${k}" ${k === v.status ? 'selected' : ''}>${k}</option>`).join('');
+  return `<div class="entry-card">
+    <input type="text" class="input-box" style="flex:1 1 160px;" value="${esc(v.name)}" placeholder="Vendor name" oninput="updVendor(${i},'name',this.value)">
+    <input type="text" class="input-box" style="flex:1 1 150px;" value="${esc(v.category)}" placeholder="Category" oninput="updVendor(${i},'category',this.value)">
+    <input type="text" class="input-box" style="flex:1 1 140px;" value="${esc(v.contact)}" placeholder="Contact / PIC" oninput="updVendor(${i},'contact',this.value)">
+    <select class="pill-select" style="background:${st.bg};color:${st.fg}" onchange="updVendor(${i},'status',this.value)">${opts}</select>
+    <button class="del-btn" onclick="delVendor(${i})" title="Remove vendor">×</button>
+  </div>`;
+}
+
+function renderVendors() {
+  const statuses = ['All', ...Object.keys(VST)];
+  const pills = statuses.map(s => `<button class="filter-pill ${vendorFilter === s ? 'active' : ''}" onclick="vendorFilter='${s}';show('vendors')">${s}</button>`).join('');
+  const list = state.vendors.map((v, i) => ({ v, i })).filter(x => vendorFilter === 'All' || x.v.status === vendorFilter);
+  return `
+    <div class="card warm">
+      <h2>Vendors Directory</h2>
+      <p class="scope-text">Master list of wedding vendors across Nikah, Tea Ceremony, and the 200-pax Halal Reception.</p>
+    </div>
+    <div class="filter-bar">${pills}</div>
+    <div class="card">
+      <div id="vendorlist">${list.length ? list.map(x => vendorRow(x.v, x.i)).join('') : '<p class="derived">No vendors matching this filter.</p>'}</div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="addVendor()">+ Add vendor</button>
+      </div>
+    </div>
+  `;
+}
+
+/* Attire View */
+function attireRow(a, i) {
+  const st = AST[a.status];
+  const opts = Object.keys(AST).map(k => `<option value="${k}" ${k === a.status ? 'selected' : ''}>${k}</option>`).join('');
+  return `<div class="entry-card">
+    <input type="text" class="input-box" style="flex:2 1 200px;" value="${esc(a.item)}" placeholder="Outfit / item" oninput="updAttire(${i},'item',this.value)">
+    <input type="text" class="input-box" style="flex:1 1 120px;" value="${esc(a.person)}" placeholder="For (Bride/Groom)" oninput="updAttire(${i},'person',this.value)">
+    <select class="pill-select" style="background:${st.bg};color:${st.fg}" onchange="updAttire(${i},'status',this.value)">${opts}</select>
+    <input type="date" class="input-box" style="flex:0 1 150px;" value="${a.due || ''}" oninput="updAttire(${i},'due',this.value)">
+    <button class="del-btn" onclick="delAttire(${i})" title="Remove attire">×</button>
+  </div>`;
+}
+
+function renderAttire() {
+  const statuses = ['All', ...Object.keys(AST)];
+  const pills = statuses.map(s => `<button class="filter-pill ${attireFilter === s ? 'active' : ''}" onclick="attireFilter='${s}';show('attire')">${s}</button>`).join('');
+  const list = state.attire.map((a, i) => ({ a, i })).filter(x => attireFilter === 'All' || x.a.status === attireFilter);
+  return `
+    <div class="card warm">
+      <h2>Attire, Fittings &amp; Returns</h2>
+      <p class="scope-text">Track Baju Pengantin, Baju Melayu / Sampin, Qun Gua, dry-cleaning, and rental return dates.</p>
+    </div>
+    <div class="filter-bar">${pills}</div>
+    <div class="card">
+      <div id="attirelist">${list.length ? list.map(x => attireRow(x.a, x.i)).join('') : '<p class="derived">No attire items matching this filter.</p>'}</div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="addAttire()">+ Add attire item</button>
+      </div>
+    </div>
+  `;
+}
+
+/* Invoices & Receipts View */
+function invoiceBalance(inv) {
+  return (+inv.total || 0) - (+inv.paid || 0);
+}
+
+function invoiceRow(inv, i) {
+  const st = IST[inv.status] || IST.Unpaid;
+  const opts = Object.keys(IST).map(k => `<option value="${k}" ${k === inv.status ? 'selected' : ''}>${k}</option>`).join('');
+  const stageOpts = ['Prep', 'Nikah', 'Tea Ceremony', 'Reception', 'Post-Wedding', 'General']
+    .map(s => `<option value="${s}" ${s === (inv.stage || 'General') ? 'selected' : ''}>${s}</option>`).join('');
+  const bal = invoiceBalance(inv);
+  return `<div class="entry-card">
+    <input type="text" class="input-box" style="flex:0 1 110px;" value="${esc(inv.ref || '')}" placeholder="Inv / Ref #" oninput="updInvoice(${i},'ref',this.value)">
+    <input type="text" class="input-box" style="flex:1 1 160px;" value="${esc(inv.vendor || '')}" placeholder="Vendor / Payee" oninput="updInvoice(${i},'vendor',this.value)">
+    <select class="pill-select" style="background:var(--soft);color:var(--primary-dk);" onchange="updInvoice(${i},'stage',this.value)">${stageOpts}</select>
+    <select class="pill-select" style="background:${st.bg};color:${st.fg}" onchange="updInvoice(${i},'status',this.value)">${opts}</select>
+    <input type="text" class="input-box" style="flex:2 1 200px;" value="${esc(inv.desc || '')}" placeholder="Deposit / item description" oninput="updInvoice(${i},'desc',this.value)">
+    <div class="invoice-meta">
+      <div class="moneyf"><span>Total RM</span><input class="num" type="number" value="${inv.total || 0}" oninput="updInvoice(${i},'total',this.value)" style="width:68px;"></div>
+      <div class="moneyf"><span>Paid RM</span><input class="num" type="number" value="${inv.paid || 0}" oninput="updInvoice(${i},'paid',this.value)" style="width:68px;"></div>
+      <div class="moneyf" title="Refundable security deposit to reclaim post-wedding"><span>Sec Dep RM</span><input class="num" type="number" value="${inv.refundableDeposit || 0}" oninput="updInvoice(${i},'refundableDeposit',this.value)" style="width:64px;"></div>
+      <div class="duef"><span>Due</span><input type="date" value="${inv.due || ''}" oninput="updInvoice(${i},'due',this.value)"></div>
+      <input type="text" class="input-box" value="${esc(inv.linkNote || '')}" placeholder="Drive link / receipt note" oninput="updInvoice(${i},'linkNote',this.value)">
+      <div class="inv-bal num" id="inv-bal-${i}">Bal ${fmt(bal)}</div>
+    </div>
+    <button class="del-btn" onclick="delInvoice(${i})" title="Remove invoice">×</button>
+  </div>`;
+}
+
+function renderInvoices() {
+  const filters = ['All', ...Object.keys(IST)];
+  const pills = filters.map(f => `<button class="filter-pill ${invoiceFilter === f ? 'active' : ''}" onclick="invoiceFilter='${f}';show('invoices')">${f}</button>`).join('');
+  const list = state.invoices.map((inv, i) => ({ inv, i })).filter(x => invoiceFilter === 'All' || x.inv.status === invoiceFilter);
+
+  const totInv = state.invoices.reduce((s, x) => s + (+x.total || 0), 0);
+  const totPaid = state.invoices.reduce((s, x) => s + (+x.paid || 0), 0);
+  const totDep = state.invoices.reduce((s, x) => s + (+x.refundableDeposit || 0), 0);
+  const totBal = totInv - totPaid;
+
+  return `
+    <div class="card warm">
+      <h2>Invoices &amp; Receipts</h2>
+      <p class="scope-text">Log received invoices, deposits, refundable security deposits, balances due, due dates, and Drive/receipt notes. Manual tracking only — zero payment triggers.</p>
+    </div>
+
+    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px;">
+      <div class="kpi">
+        <div class="kpi-lbl">Total Invoiced</div>
+        <div class="kpi-val num" id="inv-tot-sum">${fmt(totInv)}</div>
+        <div class="kpi-sub">${state.invoices.length} logged record(s)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Total Logged Paid</div>
+        <div class="kpi-val num" id="inv-paid-sum">${fmt(totPaid)}</div>
+        <div class="kpi-sub">Deposits &amp; settlements</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Balance Due</div>
+        <div class="kpi-val num" id="inv-bal-sum">${fmt(totBal)}</div>
+        <div class="kpi-sub">Remaining on invoices</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Refundable Deposits</div>
+        <div class="kpi-val num" id="inv-dep-sum">${fmt(totDep)}</div>
+        <div class="kpi-sub">Reclaim post-wedding</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">${pills}</div>
+    <div class="card">
+      <div id="invoicelist">${list.length ? list.map(x => invoiceRow(x.inv, x.i)).join('') : '<p class="derived">No invoices matching this status filter.</p>'}</div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="addInvoice()">+ Add invoice / receipt</button>
+      </div>
+    </div>
+  `;
+}
+
+/* State Mutations */
+function updTask(mid, i, f, v) {
+  const m = mod(mid);
+  m.tasks[i][f] = (f === 'planned' || f === 'actual') ? (+v || 0) : v;
+  save();
+  if (f === 'planned' || f === 'actual') {
+    const t = m.tasks[i], rem = (+t.planned || 0) - (+t.actual || 0);
+    const el = document.getElementById(`rem-${mid}-${i}`);
+    if (el) el.textContent = 'Rem ' + fmt(rem);
+    refreshBudget(mid);
+  }
+  if (f === 's' || f === 'due') {
+    show(mid);
+  }
+}
+function delTask(mid, i) { mod(mid).tasks.splice(i, 1); save(); show(mid); }
+function addTask(mid, cat) { mod(mid).tasks.push(tk(cat, 'New task', '', '', '', 't', 0, 0)); save(); show(mid); }
+function addCategory(mid) { mod(mid).tasks.push(tk('New Category', 'New task', '', '', '', 't', 0, 0)); save(); show(mid); }
+function renameCat(mid, oldCat, newVal) {
+  const m = mod(mid);
+  m.tasks.forEach(t => { if (t.cat === oldCat) t.cat = newVal; });
+  save();
+}
+
+function addPic(mid) { mod(mid).picList.push({ name: '', role: '' }); save(); show(currentTab); }
+function delPic(mid, i) { mod(mid).picList.splice(i, 1); save(); show(currentTab); }
+function updPic(mid, i, f, v) { mod(mid).picList[i][f] = v; save(); }
+
+function updDetail(mid, f, v) { mod(mid)[f] = v; save(); }
+
+function updPlanned(mid, v) { mod(mid).planned = +v || 0; save(); refreshBudget(mid); }
+function addItem(mid) { mod(mid).items.push({ n: 'New item', amt: 0 }); save(); show(mid); }
+function delItem(mid, i) { mod(mid).items.splice(i, 1); save(); show(mid); }
+function updItem(mid, i, f, v) { mod(mid).items[i][f] = f === 'amt' ? (+v || 0) : v; save(); refreshBudget(mid); }
+
+function refreshBudget(mid) {
+  const m = mod(mid);
+  const actual = moduleActual(m), rem = m.planned - actual, pct = modPct(m);
+  const status = pct >= 90 ? 'low' : pct >= 60 ? 'mid' : 'good';
+  const bd = document.getElementById('bd-' + mid);
+  if (bd) bd.textContent = `Actual ${fmt(actual)} · Remaining ${fmt(rem)} · ${pct}% spent`;
+  const tag = document.getElementById('tag-' + mid);
+  if (tag) {
+    tag.className = 'status-badge ' + status;
+    tag.textContent = status === 'low' ? 'Watch' : status === 'mid' ? 'On track' : 'Healthy';
+  }
+  const msAct = document.getElementById('ms-act-' + mid);
+  if (msAct) msAct.textContent = fmt(actual);
+  const msRem = document.getElementById('ms-rem-' + mid);
+  if (msRem) msRem.textContent = fmt(rem);
+}
+
+function addGuestEntry(mid) { mod(mid).guest.list.push({ n: 'New guest', pax: 1, c: false, table: '' }); save(); show(mid); }
+function delGuestEntry(mid, i) { mod(mid).guest.list.splice(i, 1); save(); show(mid); }
+function updGuestEntry(mid, i, f, v) {
+  const g = mod(mid).guest;
+  g.list[i][f] = f === 'pax' ? (+v || 0) : v;
+  save();
+  refreshGuest(mid);
+}
+function updGuestMax(mid, v) { mod(mid).guest.max = +v || 0; save(); refreshGuest(mid); }
+function refreshGuest(mid) {
+  const m = mod(mid), g = m.guest;
+  const conf = confirmedCount(g);
+  const gpct = g.max ? Math.min(Math.round(conf / g.max * 100), 100) : 0;
+  const sum = document.getElementById('gsum-' + mid);
+  if (sum) sum.textContent = `${m.venue ? esc(m.venue) + ' · ' : ''}${conf}/${g.max} confirmed · table # is optional`;
+  const badge = document.getElementById('gbadge-' + mid);
+  if (badge) {
+    badge.textContent = `${conf} / ${g.max} pax`;
+    badge.className = `status-badge ${conf > g.max ? 'low' : 'good'} num`;
+  }
+  const bar = document.getElementById('gbar-' + mid);
+  if (bar) {
+    bar.style.width = gpct + '%';
+    bar.className = conf > g.max ? 'low' : 'good';
+  }
+}
+
+function addVendor() { state.vendors.push({ name: '', category: '', contact: '', status: 'Researching' }); save(); show('vendors'); }
+function delVendor(i) { state.vendors.splice(i, 1); save(); show('vendors'); }
+function updVendor(i, f, v) { state.vendors[i][f] = v; save(); if (f === 'status') show('vendors'); }
+
+function addAttire() { state.attire.push({ item: '', person: '', status: 'Ordered', due: '' }); save(); show('attire'); }
+function delAttire(i) { state.attire.splice(i, 1); save(); show('attire'); }
+function updAttire(i, f, v) { state.attire[i][f] = v; save(); if (f === 'status') show('attire'); }
+
+function addInvoice() {
+  state.invoices.push({
+    ref: '',
+    vendor: '',
+    stage: 'General',
+    desc: '',
+    total: 0,
+    paid: 0,
+    refundableDeposit: 0,
+    due: '',
+    status: 'Unpaid',
+    linkNote: ''
+  });
+  save();
+  show('invoices');
+}
+function delInvoice(i) { state.invoices.splice(i, 1); save(); show('invoices'); }
+function updInvoice(i, f, v) {
+  const inv = state.invoices[i];
+  inv[f] = (f === 'total' || f === 'paid' || f === 'refundableDeposit') ? (+v || 0) : v;
+  save();
+  if (f === 'status') { show('invoices'); return; }
+  const balEl = document.getElementById('inv-bal-' + i);
+  if (balEl) balEl.textContent = 'Bal ' + fmt(invoiceBalance(inv));
+  const totInv = state.invoices.reduce((s, x) => s + (+x.total || 0), 0);
+  const totPaid = state.invoices.reduce((s, x) => s + (+x.paid || 0), 0);
+  const totDep = state.invoices.reduce((s, x) => s + (+x.refundableDeposit || 0), 0);
+  const totSum = document.getElementById('inv-tot-sum');
+  const paidSum = document.getElementById('inv-paid-sum');
+  const balSum = document.getElementById('inv-bal-sum');
+  const depSum = document.getElementById('inv-dep-sum');
+  if (totSum) totSum.textContent = fmt(totInv);
+  if (paidSum) paidSum.textContent = fmt(totPaid);
+  if (balSum) balSum.textContent = fmt(totInv - totPaid);
+  if (depSum) depSum.textContent = fmt(totDep);
+}
+
+refreshHeader();
+show('overview');
+</script>
+</body>
+</html>
